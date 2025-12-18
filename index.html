@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家家乐连锁超市 · 迎冬至包饺子大奖赛</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #fffaf0 0%, #ffe8cc 100%); color: #333; line-height: 1.6; min-height: 100vh; }
+        
+        /* 封面区 - 所有核心信息集中在此 */
+        .hero {
+            background: linear-gradient(rgba(198, 40, 40, 0.9), rgba(165, 30, 30, 0.9)), url('https://images.unsplash.com/photo-1603891621765-10c56d073d3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: white;
+            padding: 40px 20px 50px;
+            text-align: center;
+            border-bottom: 8px solid #ffcc80;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+        .hero .subtitle { font-size: 1.4rem; margin-bottom: 25px; opacity: 0.95; }
+        .hero-info-grid {
+            display: inline-grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .info-item { text-align: center; }
+        .info-item i { font-size: 1.8rem; margin-bottom: 8px; color: #ffcc80; display: block; }
+        .info-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; opacity: 0.9; }
+        .info-content { font-size: 1.2rem; font-weight: bold; }
+        .phone-link { color: white; text-decoration: none; transition: all 0.3s; }
+        .phone-link:hover { color: #ffcc80; text-decoration: underline; }
+        
+        /* 主体内容区 */
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        
+        /* 卡片通用样式 */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            border-top: 5px solid #c62828;
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+        h2 { color: #c62828; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #ffcc80; display: flex; align-items: center; }
+        h2 i { margin-right: 12px; background: #ffcc80; padding: 8px; border-radius: 50%; color: #c62828; }
+        
+        /* 分店列表 - 紧凑网格 */
+        .stores-compact {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .store-compact {
+            background: #f9f9f9;
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+        }
+        .store-compact:hover { background: #fff3e0; border-color: #ffcc80; }
+        .store-name { font-weight: bold; color: #c62828; }
+        .store-type { font-size: 0.85rem; color: #777; margin-top: 5px; }
+        
+        /* 比赛规则 - 紧凑时间线 */
+        .timeline-compact {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+        }
+        .timeline-compact::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #ffcc80;
+            z-index: 1;
+        }
+        .step { 
+            position: relative; 
+            z-index: 2; 
+            text-align: center; 
+            flex: 1; 
+            background: white;
+            padding: 15px 5px;
+        }
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            background: #c62828;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-weight: bold;
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 8px rgba(198, 40, 40, 0.3);
+        }
+        
+        /* 奖项 - 简洁平铺 */
+        .prizes-compact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .prize-card {
+            background: linear-gradient(145deg, #fff8f0, #fff0e0);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #ffcc80;
+        }
+        .prize-rank { 
+            font-size: 1.8rem; 
+            margin-bottom: 10px; 
+            display: block; 
+        }
+        .prize-title { 
+            color: #c62828; 
+            font-weight: bold; 
+            font-size: 1.3rem; 
+            margin-bottom: 10px; 
+        }
+        
+        /* 底部 */
+        footer { 
+            text-align: center; 
+            padding: 25px; 
+            background: #2c2c2c; 
+            color: #ddd; 
+            font-size: 0.9rem; 
+            margin-top: 40px; 
+        }
+        .footer-highlight { color: #ffcc80; font-weight: bold; margin-top: 5px; }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-info-grid { grid-template-columns: 1fr; gap: 15px; }
+            .timeline-compact { flex-direction: column; gap: 30px; }
+            .timeline-compact::before { display: none; }
+            .stores-compact { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面区域：核心信息集中展示 -->
+    <section class="hero">
+        <h1>迎冬至包饺子大奖赛</h1>
+        <p class="subtitle">家家乐连锁超市 · 共享团圆美味时刻</p>
+        <div class="hero-info-grid">
+            <div class="info-item">
+                <i class="far fa-calendar-alt"></i>
+                <div class="info-title">比赛时间</div>
+                <div class="info-content">12月20日 15:00开始</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-sign-in-alt"></i>
+                <div class="info-title">报名状态</div>
+                <div class="info-content">即日起火热报名中</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-store"></i>
+                <div class="info-title">主办方</div>
+                <div class="info-content">家家乐连锁超市</div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <div class="info-title">报名咨询</div>
+                <div class="info-content">
+                    <a href="tel:6428888" class="phone-link">6428888</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- 分店信息 -->
+        <section class="card">
+            <h2><i class="fas fa-map-marker-alt"></i> 参与分店</h2>
+            <p>可就近选择以下分店报名参与：</p>
+            <div class="stores-compact">
+                <div class="store-compact"><div class="store-name">旗舰店</div><div class="store-type">总店</div></div>
+                <div class="store-compact"><div class="store-name">便民市场店</div><div class="store-type">分店</div></div>
+                <div class="store-compact"><div class="store-name">孙甘店分店</div><div class="store-type">分店</div></div>
+                <div class="store-compact"><div class="store-name">西付集店</div><div class="store-type">分店</div></div>
+                <div class="store-compact"><div class="store-name">北峰店</div><div class="store-type">分店</div></div>
+                <div class="store-compact"><div class="store-name">埝头店</div><div class="store-type">分店</div></div>
+            </div>
+        </section>
+
+        <!-- 比赛规则 -->
+        <section class="card">
+            <h2><i class="fas fa-clipboard-check"></i> 比赛规则</h2>
+            <div class="timeline-compact">
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <div class="step-desc"><strong>小组赛</strong><br>1.5分钟限时</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-desc"><strong>晋级赛</strong><br>小组第一晋级</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-desc"><strong>总决赛</strong><br>决出排名</div>
+                </div>
+            </div>
+            <ul style="padding-left: 20px; color: #555;">
+                <li>以<strong>数量、速度、质量、美观</strong>综合评判。</li>
+                <li>饺子需包扎严密，<strong>露馅一个倒扣一个</strong>。</li>
+                <li>数量相同者，质量更优者胜出。</li>
+            </ul>
+        </section>
+
+        <!-- 奖项奖品 -->
+        <section class="card">
+            <h2><i class="fas fa-award"></i> 奖项与奖品</h2>
+            <div class="prizes-compact">
+                <div class="prize-card">
+                    <span class="prize-rank">🥇</span>
+                    <div class="prize-title">第一名 (1名)</div>
+                    <div>大白菜50斤 + 杜康酒3瓶</div>
+                </div>
+                <div class="prize-card">
+                    <span class="prize-rank">🥈</span>
+                    <div class="prize-title">第二名 (1名)</div>
+                    <div>大白菜50斤 + 杜康酒2瓶</div>
+                </div>
+                <div class="prize-card">
+                    <span class="prize-rank">🥉</span>
+                    <div class="prize-title">第三名 (1名)</div>
+                    <div>大白菜50斤 + 杜康酒1瓶</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; text-align: center; font-style: italic; color: #c62828;">
+                <i class="fas fa-gift"></i> <strong>所有参赛者均可将自己包好的饺子带回家！</strong>
+            </p>
+        </section>
+
+        <!-- 重要备注 -->
+        <section class="card">
+            <h2><i class="fas fa-info-circle"></i> 参赛须知</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>现场报名：</strong>请直接前往各分店服务台。</div>
+                <div><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>材料提供：</strong>面团、馅料、工具由超市统一提供。</div>
+                <div><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>到场时间：</strong>请提前至少15分钟签到准备。</div>
+                <div><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>报名截止：</strong>即日起至比赛当天。</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>家家乐连锁超市 · 迎冬至包饺子大奖赛 组委会</p>
+        <p class="footer-highlight">活动最终解释权归家家乐连锁超市所有</p>
+        <p>© 家家乐连锁超市 版权所有</p>
+    </footer>
+</body>
+</html>
